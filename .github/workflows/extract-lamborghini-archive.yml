@@ -1,0 +1,36 @@
+name: Extract Lamborghini Parking Simulator 3D archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find and extract project ZIP
+        run: |
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname '*Lamborghini*Simulator*3D*.zip' -print -quit)"
+          if [ -z "$ARCHIVE" ]; then
+            echo "Project ZIP not found in repository root."
+            echo "Upload Lamborghini-Parking-Simulator-3D.zip to the repository root first."
+            exit 1
+          fi
+          unzip -o "$ARCHIVE" -d .
+
+      - name: Commit extracted project files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src BACA-SAYA.txt
+          if git diff --cached --quiet; then
+            echo "No extracted project changes to commit."
+          else
+            git commit -m "Extract Lamborghini Parking Simulator 3D project"
+            git push
+          fi
