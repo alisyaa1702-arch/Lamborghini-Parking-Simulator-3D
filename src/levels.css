@@ -1,0 +1,52 @@
+#mission{cursor:pointer;color:white;text-align:left}
+#mission:hover,#mission:focus-visible{outline:2px solid var(--gold)}
+#mission::after{content:"";width:.54em;height:.54em;transform:rotate(45deg);border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
+#levels{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#020914ac;backdrop-filter:blur(7px)}
+#levels section{width:min(94vw,64rem);height:min(92dvh,37rem);padding:1.45rem 1.7rem;display:flex;flex-direction:column;background:linear-gradient(140deg,#192a3c,#080f19 65%);box-shadow:0 16px 60px #0009}
+#levels header{display:flex;gap:1em;align-items:center;margin-bottom:1em}
+#levels h2{margin:0 auto 0 0;font-size:1.86rem}
+#earned{color:var(--gold);white-space:nowrap;font-weight:900}
+#exitLevels{width:44px;height:44px;background:#263243;font-size:1.7em;padding:0}
+#pickBody{min-height:0;flex:1;display:grid;grid-template-columns:22% 1fr;gap:1.1em}
+#areas,#choices{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#738497 transparent;padding:.22em;display:grid;gap:.44em;align-content:start}
+#levels :is(nav,nav *,#choices,#choices *){touch-action:pan-y}
+#areas button{text-align:left;min-height:44px;font-size:.91em;background:transparent;padding:.59em .8em;color:#e1e8f4;border-radius:.41em}
+#areas button span{color:#92a3b5;display:block;font-size:.69rem;letter-spacing:.11em;margin-bottom:.23em}
+#areas button[aria-pressed=true],#areas button:hover{background:var(--gold);color:#0d1622}
+#areas button[aria-pressed=true] span,#areas button:hover span{color:#493c0e}
+#choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:.78em}
+#choices button{padding:.73em .95em;border:1px solid #364a61;border-radius:.54em;color:#fff;background:#172333;text-align:left}
+#choices button.now{border-color:var(--gold)}
+#choices button:hover,#choices button:focus-visible{background:#233954;border-color:var(--gold)}
+#choices button div{display:flex;align-items:center;justify-content:space-between}
+#choices b{font:bold italic 1.3em Arial;color:#d4dfec}
+#choices button span{color:var(--gold);letter-spacing:.12em}
+#choices em{color:#495c71;font-style:normal}
+#choices svg{display:block;width:100%;height:clamp(46px,9vh,80px);stroke:none;margin:.3em 0;background:radial-gradient(#33485d .75px,transparent 1px) center/10px 10px}
+#choices small{display:block;margin-top:.36em;color:#9db0c6;font-weight:600;letter-spacing:.06em}
+#levels button:focus-visible{outline:2px solid var(--gold)}
+#levels footer{font-size:.85em;color:#bbcbda;margin-top:.85em}
+body[data-screen=levels] :is(#bar,#mission,#dash,#marker,#signals,#tip,#hint){display:none}
+@media(max-width:720px){
+ #levels section{padding:1em}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pickBody{grid-template-columns:28% 1fr;gap:.45em}
+}
+@media(max-width:540px) and (orientation:portrait){
+ #pickBody{display:flex;flex-direction:column}
+ #levels #areas{display:flex;overflow-x:auto;overflow-y:hidden;min-height:58px;flex-shrink:0}
+ #levels #areas,#levels #areas *{touch-action:pan-x}
+ #areas button{white-space:nowrap}
+ #choices{gap:.52em}
+ #choices button{padding:.65em}
+ #levels h2{font-size:1.4em}
+}
+@media(max-height:510px){
+ #levels section{padding:.54em .94em;height:97dvh}
+ #levels header{margin-bottom:.27em}
+ #levels h2{font-size:1.42em}
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:.48em}
+ #choices svg{height:38px}
+ #choices button{padding:.48em .57em}
+ #levels footer{margin-top:.25em}
+}

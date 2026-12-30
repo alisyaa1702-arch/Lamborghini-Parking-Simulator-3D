@@ -1,0 +1,36 @@
+#feedback{display:none}
+body:is([data-screen=won],[data-screen=failed]){--result:#56f3a0}
+body[data-screen=failed]{--result:#ff6065}
+body:is([data-screen=won],[data-screen=failed]) #feedback{display:block}
+body:is([data-screen=won],[data-screen=failed]) #panel{
+ width:min(92vw,31rem);border-color:var(--result);text-align:center;background:linear-gradient(155deg,#172533fa,#070d16fa);box-shadow:0 15px 80px #0307106b}
+body:is([data-screen=won],[data-screen=failed]) #heading{
+ font-size:clamp(1.5rem,6.6vw,2.18rem);color:var(--result);margin:.38em 0 .24em;letter-spacing:-.04em}
+#caption{letter-spacing:.19em}
+#stars{display:flex;justify-content:center;gap:1rem;margin:.8rem 0 1rem}
+#stars i{width:2.55rem;height:2.55rem;clip-path:polygon(50% 0,64% 34%,100% 38%,73% 62%,81% 100%,50% 80%,19% 100%,27% 62%,0 38%,36% 34%);background:#384656}
+#stars i.earned{background:linear-gradient(#ffec92,#ffb000)}
+#stars i:nth-child(2){transform:translateY(-.23rem) scale(1.15)}
+#resultReason{color:#e2edf8;line-height:1.4;font-size:.96em}
+#stats{display:flex;padding:1.05em 0;margin:.94em 0 .52em;border-block:1px solid #ffffff24;font-variant-numeric:tabular-nums}
+#stats div{flex:1;display:grid;gap:.38em}
+#stats div+div{border-left:1px solid #ffffff24}
+#stats small{font-size:.7rem;letter-spacing:.08em;color:#b8c7d8}
+#stats b{font-size:1.38rem}
+#stats .earned b{color:var(--gold)}
+#stats span{font-size:.77em;color:#bdc8d5}
+#panel #retryBonus{background:transparent;margin-top:.25em;color:#c9d3df}
+#panel #retryBonus:hover{color:white;background:#ffffff16}
+body:not([data-screen=won]) #retryBonus{display:none}
+body:is([data-screen=won],[data-screen=failed]) :is(#marker,#tip){display:none}
+#tip[data-guide=true]{overflow:hidden;border:1px solid #ffffff29;font-variant-numeric:tabular-nums}
+#tip[data-guide=true]::after{content:"";position:absolute;bottom:0;height:3px;left:0;width:var(--hold);background:var(--green)}
+@media(max-height:455px){
+ body:is([data-screen=won],[data-screen=failed]) #panel{padding:.88rem 1.5rem;width:min(94vw,35rem)}
+ #stars{margin:.48em 0}
+ #stars i{width:1.6rem;height:1.6rem}
+ #stats{padding:.45em 0;margin:.55em 0}
+ #stats div{gap:.1em}
+ body[data-screen=won] #panel :is(#resume,#retryBonus){width:48%;margin:.18em}
+ body:is([data-screen=won],[data-screen=failed]) #heading{font-size:1.6rem}
+}

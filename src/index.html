@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>LAMBORGHINI PARKING SIMULATOR 3D</title>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+:root{--gold:#ffca29;--ink:#0b111bef;--green:#6effcf;font:600 clamp(12px,1.12vw,17px) Arial;color:white}
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;background:#111722;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh}
+button,select{font:inherit;color:white;border:none;background:var(--ink);border-radius:8px;padding:.8em;cursor:pointer}button:hover,button:focus-visible,button.active{background:var(--gold);color:black}
+#bar,#mission,#hint,#dash,#tip,#marker,#touch{position:absolute}
+#mission,#bar{top:4%;display:flex;align-items:center;gap:.55rem}
+#mission{left:2.6%;background:linear-gradient(100deg,#0b1019f7,#101823da);padding:.88em 1.6em .88em .94em;border-left:.3em solid var(--gold);border-radius:4px 12px 12px 4px;gap:1em}
+#num{font:bold italic 2.25em Arial;color:var(--gold);padding-right:.46em;border-right:1px solid #ffffff42}
+small{font-size:.72rem;letter-spacing:.16em;color:var(--gold);font-weight:800}
+#place{font-weight:800;font-size:1.32em;margin-top:.14em}
+#bar{right:2.6%}#bar button{height:3.1em;min-width:3.1em;display:flex;align-items:center;justify-content:center;gap:.55em}
+svg{width:1.48em;height:1.48em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#hint{left:2.6%;bottom:5%;display:flex;gap:1em;align-items:center;font-size:.88em;text-shadow:0 1px 3px black}
+kbd{display:inline-block;background:#101725d9;box-shadow:0 2px 0 #ffffff55;border-radius:4px;padding:.45em .59em;font:bold 1em Arial;text-shadow:none;margin-right:.31em}
+#dash{bottom:4%;right:3%;display:flex;align-items:center;gap:.72em;text-shadow:0 2px 4px #000}
+#speed{font:900 italic 4.1em Arial;letter-spacing:-.065em}
+#gear{background:var(--gold);color:#121921;font:bold italic 1.5em Arial;text-align:center;border-radius:4px;text-shadow:none;margin-bottom:.1em}
+#meter{position:absolute;bottom:-.1em;width:100%;height:.29em;background:#ffffff48;transform:skewX(-24deg)}#fill{height:100%;background:var(--gold)}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#051020a6,transparent 21%,transparent 85%,#0e183635)}
+#marker{pointer-events:none;transform:translate(-50%,-100%);text-align:center;filter:drop-shadow(0 3px 4px #0006)}
+#pin{background:var(--green);color:#092321;border-radius:.32em;font:900 1.8em Arial;padding:.11em .33em;display:inline-block;border:2px solid white}
+#range{background:#07151ee8;border-radius:.35em;padding:.35em .58em;margin:.25em 0}
+#arrow{color:var(--green);font:bold 1.45em Arial}
+#tip{top:18%;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:2em;padding:.7em 1.35em;text-align:center;color:var(--green)}
+#tip:empty,[hidden]{display:none!important}
+#overlay,#loading{position:absolute;inset:0;background:#06101b80;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#loading{background:radial-gradient(ellipse at 70% 10%,#313e4b,#080c13);text-align:center}
+h1,h2{font:900 italic 2.2rem Arial;margin:.27em 0 .75em;text-transform:uppercase}
+section{width:min(92vw,26rem);background:var(--ink);padding:2em;border-radius:14px;border-top:.29em solid var(--gold);max-height:96dvh;overflow:auto;touch-action:pan-y}
+label{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55em}
+select,#panel button{background:#26313d;padding:.75em}
+#panel button{width:100%;margin-top:.6em}
+#panel button:hover{background:#475867}
+#panel #resume{background:var(--gold);color:#121921}
+#touch{display:none}
+</style><link rel="stylesheet" href="garage.css"><link rel="stylesheet" href="drive.css"><link rel="stylesheet" href="parking.css"><link rel="stylesheet" href="levels.css"><link rel="stylesheet" href="menu.css"></head>
+<body><canvas id="view"></canvas><div id="shade"></div>
+<button id="mission" title="Select level (M)" aria-label="Select level"><div id="num"></div><div><small id="task"></small><div id="place"></div></div></button>
+<div id="condition">
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 10v5l3 1M9 2h6M12 2v3M19 7l2-2"/></svg><div><small>TIME LEFT</small><strong id="remaining">1:30</strong></div></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 2L3 6v6q1 6 9 10 8-4 9-10V6Z M12 8v5m0 3v.2"/></svg><div><small>DAMAGE</small><strong id="damage">0%</strong></div></div>
+</div>
+<div id="bar">
+<button id="garage" aria-label="Garage" title="Garage (G)"><svg viewBox="0 0 24 24"><path d="M2 13l3-7h14l3 7v6h-3v-2H5v2H2ZM3 12h18M6 15h2m8 0h2"/></svg><span>Garage</span></button>
+<button id="weather" aria-label="Change weather" title="Change weather"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span id="skyName">Day</span></button>
+<button id="camera" aria-label="Cycle camera (C) • Cockpit (V)"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="sound" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="restart" aria-label="Restart level" title="Restart level (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 4v6h6"/></svg></button>
+<button id="pause" aria-label="Pause and settings"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button></div>
+<div id="signals"><button id="left" title="Left signal (Q)"><span>Q</span>◀</button><button id="lights" title="Headlights (L)">Auto</button><button id="right" title="Right signal (E)">▶ <span>E</span></button></div>
+<div id="hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>Space</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>V</kbd> Cockpit</span><span><kbd>R</kbd> Reset</span></div>
+<div id="dash"><b id="speed">0</b><div><div id="gear">P</div><small style="color:white">KM/H</small></div><div id="meter"><div id="fill"></div></div></div>
+<div id="marker"><div id="pin">P</div><div id="range"></div><div id="arrow">▼</div></div><div id="tip"></div>
+<div id="touch">
+ <div id="steering">
+  <div id="wheel" role="group" aria-label="Steering wheel. Turn the rim or drag the center left and right.">
+   <svg id="rim" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="metal" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f7fafc"/><stop offset=".45" stop-color="#919da8"/><stop offset=".6" stop-color="#46515e"/><stop offset="1" stop-color="#b2bdc5"/></linearGradient>
+     <linearGradient id="hide" x2=".3" y2="1"><stop stop-color="#39434d"/><stop offset=".46" stop-color="#141b24"/><stop offset="1" stop-color="#0b1017"/></linearGradient>
+     <path id="grip" d="M100 14a86 86 0 0 1 86 86q0 55-48 80Q100 189 62 180 14 155 14 100a86 86 0 0 1 86-86Z"/>
+    </defs>
+    <use href="#grip" stroke="#06090f" stroke-width="26"/>
+    <use href="#grip" stroke="url(#metal)" stroke-width="21"/>
+    <use href="#grip" stroke="url(#hide)" stroke-width="18"/>
+    <use href="#grip" stroke="#8492a2" stroke-width="1" stroke-dasharray="2 4" opacity=".66"/>
+    <path d="M94 4h12v20H94z" fill="#ffca29" stroke="none"/>
+    <path d="M17 83L76 91H124L183 83 177 112 130 124 118 179H82L70 124 23 112Z" stroke="#0a0d13" stroke-width="4" fill="url(#metal)"/>
+    <path d="M22 85L75 90 68 114 23 103ZM178 85L125 90 132 114 177 103ZM92 135H108L105 170H95Z" fill="#131923" stroke="#080d15"/>
+    <path d="M37 93l-2 7m9-6-2 7m9-6-2 7m114-9 2 7m-9-6 2 7m-9-6 2 7" stroke="#85909f" stroke-width="3"/>
+    <path d="M64 88Q100 61 136 88L131 119 111 139H89L69 119Z" fill="url(#hide)" stroke="#060b10" stroke-width="3"/>
+    <path d="M86 94Q100 88 114 94Q114 113 100 121 86 113 86 94Z" stroke="#ffca29" fill="#101117"/>
+    <path d="M99 97h5l-5 12h8l-2 4H94Z" stroke="none" fill="#ffca29"/>
+   </svg>
+  </div>
+  <label id="adjust"><span>Steering <output id="amount">100%</output></span><input type="range" id="sensitivity" min="50" max="200" value="100" step="5" aria-label="Steering sensitivity"/></label>
+ </div>
+ <div id="pedals">
+  <div id="switches">
+   <button id="reverse" aria-label="Toggle reverse" aria-pressed="false"><b>R</b></button>
+   <button id="hand" aria-label="Handbrake" aria-pressed="false"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M6 5Q-4 16 6 27M26 5Q36 16 26 27M14 21V11h3a3 3 0 0 1 0 6h-3"/></svg></button>
+  </div>
+  <div id="foot">
+   <button id="brake" aria-label="Brake"><i></i><span>BRAKE</span></button>
+   <button id="gas" aria-label="Accelerator"><i></i><span>GAS</span></button>
+  </div>
+ </div>
+</div>
+<div id="overlay" hidden><section id="panel"><small id="caption"></small><h2 id="heading" role="status"></h2><div id="feedback">
+<div id="stars" role="img"><i></i><i></i><i></i></div>
+<div id="resultReason"></div>
+<div id="stats">
+<div><small>ACCURACY</small><b id="precision"></b><span>Target ≥ 80%</span></div>
+<div><small>TIME USED</small><b id="elapsed"></b><span id="targetTime"></span></div>
+<div><small>DAMAGE</small><b id="impact"></b><span>Target 0%</span></div>
+</div></div><div id="options">
+<label>Graphics<select id="detail"><option>Auto</option><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select></label>
+<label>Clarity<select id="clarity"><option>Auto</option><option>100%</option><option>65%</option><option>30%</option></select></label>
+<p id="touchHelp">Drag the wheel to steer. Stop, tap R, then press GAS to reverse. Tap R again for drive. Tap Ⓟ to lock or release the handbrake. Face the arrows within 7° and stop fully inside for 0.8 s. Any hit ends the attempt.</p><p id="keyHelp">W / S to accelerate or reverse. Steer with A / D. Drag to look around. Face the arrows within 7° and stop fully inside for 0.8 s. Any hit ends the attempt. G opens the garage. V enters the cockpit. Q / E toggle indicators, L switches headlights.</p>
+<button id="selectLevel">Select level</button><button id="reset">Restart level</button></div><button id="resume">Resume</button><button id="retryBonus">Replay level</button><button id="goHome">Main menu</button></section></div>
+<div id="show" hidden><div id="rotate"></div><header><em>///</em> <span id="garageTitle">GARAGE</span></header><button id="cancel">Close ×</button><div id="dragline">↔ &nbsp; Drag to rotate</div><div id="roster"></div>
+<div id="configure"><small id="variant"></small><h2 id="model"></h2><div id="size"></div><div id="figures"></div><small>BODY PAINT</small><div id="swatches"><input type="color" aria-label="Custom paint" title="Custom paint" id="custom"></div><button id="drive">Drive →</button><div id="note">Restart this level with your selection</div></div></div>
+<div id="levels" hidden><section role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+<header><h2 id="levelTitle">Select level</h2><span id="earned"></span><button id="exitLevels" aria-label="Close">×</button></header>
+<div id="pickBody"><nav id="areas" aria-label="Districts"></nav><div id="choices"></div></div>
+<footer>Complete a level to unlock the next. Select an unlocked route to drive.</footer></section></div>
+<main id="home" hidden>
+<div id="brand"><h1><span>Lamborghini</span>Parking<br>Simulator <i>3D</i></h1></div>
+<nav id="navigation" aria-label="Main menu"></nav>
+<div id="identity"><strong id="heroModel"></strong><span id="engine"></span></div>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><header><h2 id="sheetTitle"></h2><button id="dismiss" aria-label="Back to menu">×</button></header>
+<div id="preferences"><div>Game audio<button id="music"></button></div><label>Graphics<span id="slot-detail"></span></label><label>Clarity<span id="slot-clarity"></span></label><label>Touch steering <output id="gain"></output><span id="slot-sensitivity"></span></label></div>
+<div id="summary"></div>
+<div id="info"><h3>Lamborghini Parking Simulator 3D</h3><p>Master 50 parking challenges across eight districts. Follow the arrows, line up with the bay and stop fully inside for 0.8 seconds. A collision ends the attempt.</p><p>Earn stars for precision, time and a clean finish. Complete a level to open the next one.</p><h3>Controls</h3><p>Use W and S to drive and reverse, A and D to steer. Drag to look around. Press C to change camera or Esc to pause.</p><p>On touchscreens, drag the wheel and hold the pedals. Stop before tapping R to switch direction.</p></div>
+</dialog>
+<div id="intro" hidden>
+ <div id="introTitle"><span>Lamborghini</span>Parking Simulator <i>3D</i></div>
+ <div id="introCar"><b id="introModel"></b><span id="introEngine"></span></div>
+ <button id="skipIntro" aria-label="Skip intro">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+ <div id="introLine"></div>
+</div>
+<div id="loading" data-mable-loading><div><small>L A M B O R G H I N I</small><h1>Parking Simulator 3D</h1><div id="status">Preparing the city…</div></div></div>
+<script type="module">
+const response = await fetch('./game-params.json')
+const settings = await response.json()
+window.MABLE_PARAMS = Object.fromEntries(Object.entries(settings).map(([key, setting]) => [key, setting.value]))
+await import('./main.js')
+</script></body></html>

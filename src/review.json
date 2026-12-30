@@ -1,0 +1,9 @@
+[
+ {"type":"waitFor","selector":"body[data-game-ready]","timeoutMs":30000},
+ {"type":"key","key":"m","code":"KeyM","durationMs":150,"expect":"body[data-screen=levels]"},
+ {"type":"key","key":"ArrowRight","code":"ArrowRight","durationMs":150,"expect":"button[data-course='7']:disabled"},
+ {"type":"key","key":"Escape","code":"Escape","durationMs":200,"expect":"body[data-screen=menu]"},
+ {"type":"click","x":191,"y":305,"expect":"body[data-screen=drive]"},
+ {"type":"key","key":"w","code":"KeyW","durationMs":1100,"expect":"body[data-moved=yes]"},
+ {"type":"key","key":"Escape","code":"Escape","durationMs":200,"expect":"body[data-screen=paused]"}
+]

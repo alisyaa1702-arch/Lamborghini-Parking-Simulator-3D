@@ -1,0 +1,8 @@
+{
+ "accel":{"label":"Acceleration (m/s²)","value":5,"min":2,"max":10,"step":0.5},
+ "brake":{"label":"Brake strength","value":10,"min":5,"max":16,"step":0.5},
+ "lock":{"label":"Steering angle","value":36,"min":20,"max":45,"step":1},
+ "speed":{"label":"Top speed (m/s)","value":25,"min":12,"max":38,"step":1},
+ "distance":{"label":"Chase distance","value":7,"min":5,"max":10,"step":0.1},
+ "height":{"label":"Camera height","value":3.1,"min":2,"max":5,"step":0.1}
+}

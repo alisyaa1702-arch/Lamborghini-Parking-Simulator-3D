@@ -1,0 +1,25 @@
+{
+  "assets": {
+    "veloce": {
+      "state": "required"
+    },
+    "aventador": {
+      "state": "required"
+    },
+    "urus": {
+      "state": "required"
+    },
+    "revuelto": {
+      "state": "required"
+    },
+    "gallardo": {
+      "state": "required"
+    },
+    "toyota_fortuner": {
+      "state": "required"
+    },
+    "nissan_gtr": {
+      "state": "required"
+    }
+  }
+}

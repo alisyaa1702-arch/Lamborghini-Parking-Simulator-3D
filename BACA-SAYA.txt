@@ -1,0 +1,35 @@
+LAMBORGHINI PARKING SIMULATOR 3D
+
+Cara menjalankan game di komputer
+1. Ekstrak seluruh isi ZIP dan buka terminal di folder yang berisi BACA-SAYA.txt.
+2. Dengan Python 3 terpasang, jalankan salah satu perintah berikut.
+
+   Windows
+   py -m http.server 8000 --bind 127.0.0.1 --directory src
+
+   macOS atau Linux
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory src
+
+3. Buka http://127.0.0.1:8000/ di browser modern dengan WebGL 2. Klik PLAY.
+4. Tekan Ctrl+C di terminal untuk menghentikan server.
+
+Gunakan server lokal agar modul JavaScript dan aset bisa dimuat.
+Tidak perlu memasang npm atau mengunduh pustaka tambahan.
+
+Kontrol
+Gunakan tombol Skip, spasi, Enter atau Esc untuk melewati intro 3,6 detik.
+W dan S untuk maju dan mundur, A dan D untuk membelok, spasi untuk mengerem.
+C mengganti kamera, V membuka kokpit, G membuka garasi, Esc menjeda game.
+
+Isi proyek
+src/game.html merupakan halaman sumber asli.
+src/index.html merupakan salinan untuk server lokal dengan nilai awal dari game-params.json.
+Jika mengubah tampilan HTML untuk versi lokal, edit index.html.
+src/main.js mengatur simulasi dan tampilan utama.
+src/fleet.js, car.js dan cabin.js mengatur kendaraan.
+src/city.js, routes.js, venues.js dan parked.js mengatur lingkungan dan rute.
+src/levels.js dan parking.js mengatur progres dan penilaian parkir.
+src/mix.js dan reflections.js mengatur suara dan refleksi.
+src/assets berisi model, suara dan tekstur. Daftar berkas ada di media.js.
+src/vendor menyertakan Three.js, Draco dan lisensi terkait.
+src/tools berisi sumber pembuatan model. Game sudah menggunakan model GLB siap pakai.
